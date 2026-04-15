@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Abrigo Simone Emídio - Crianças
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <form method="get" action="{% url 'child_list' %}">
+      <div class="input-group">
+        <input type="text" class="form-control" name="name" placeholder="Nome" value="{{ request.GET.name }}">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-emoji-laughing-fill"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <a href="{% url 'child_create' %}" class="btn btn-success float-end">
+      <i class="bi bi-plus"></i> Adicionar Criança
+    </a>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Data de Entrada</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for child in children %}
+      <tr>
+        <td>
+          <a href="{% url 'child_detail' child.id %}" class="text-primary fw-semibold">
+            {{ child.id }}
+          </a>
+        </td>
+        <td>{{ child.name }}</td>
+        <td>{{ child.date_of_birth }}</td>
+        <td>{{ child.entry_date }}</td>
+        <td>
+          <a href="{% url 'child_detail' child.id %}" class="btn btn-info btn-sm">
+            <i class="bi bi-eye"></i>
+          </a>
+
+          <a href="{% url 'child_update' child.id %}" class="btn btn-warning btn-sm">
+            <i class="bi bi-pencil"></i>
+          </a>
+
+          <a href="{% url 'child_delete' child.id %}" class="btn btn-danger btn-sm btn-delete">
+            <i class="bi bi-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include 'components/_pagination.html' %}
+
+{% endblock %}

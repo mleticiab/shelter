@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Detalhes do Medicamento</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">{{ object.name }}</h3>
+        <p class="card-text">{{ object.manufacturer }}</p>
+        <p class="card-text">{{ object.child }}</p>
+        <p class="card-text">{{ object.observations }}</p>
+      </div>
+    </div>
+
+    <a href="{% url 'medicine_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Medicamentos</a>
+  </div>
+{% endblock %}

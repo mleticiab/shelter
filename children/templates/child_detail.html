@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Detalhes da Criança</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">{{ child.name }}</h3>
+        <p class="card-text">{{ child.date_of_birth }}</p>
+        <p class="card-text">{{ child.entry_date }}</p>
+      </div>
+    </div>
+
+    <a href="{% url 'child_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Crianças</a>
+  </div>
+{% endblock %}

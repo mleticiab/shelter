@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Detalhes do Aviso</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">{{ notification.title }}</h3>
+        <p class="card-text">{{ notification.sender }}</p>
+        <p class="card-text">{{ notification.message }}</p>
+      </div>
+    </div>
+
+    <a href="{% url 'notification_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Avisos</a>
+  </div>
+{% endblock %}

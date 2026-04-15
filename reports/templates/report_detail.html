@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Detalhes do Resumo</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Resumo do Dia</h3>
+        <p class="card-text">{{ object.caregivers }}</p>
+        <p class="card-text">{{ object.medicines }}</p>
+        <p class="card-text">{{ object.report }}</p>
+        <p class="card-text">{{ object.observations }}</p>
+      </div>
+    </div>
+
+    <a href="{% url 'report_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Resumos</a>
+  </div>
+{% endblock %}

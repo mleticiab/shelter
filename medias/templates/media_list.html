@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Abrigo Simone Emídio - Mídias
+{% endblock %}
+
+{% block content %}
+
+<!-- Barra superior com busca e filtro -->
+<div class="row mb-4 align-items-center">
+  <div class="col-md-6">
+    <form method="get" action="{% url 'media_list' %}" class="d-flex gap-2">
+      <input type="text" class="form-control" name="name" placeholder="Pesquisar por nome da criança" value="{{ request.GET.name }}">
+      
+      <!-- Filtro por cuidador -->
+      <select name="caregiver" class="form-select">
+        <option value="">Todos os cuidadores</option>
+        {% for caregiver in caregivers %}
+          <option value="{{ caregiver.id }}" {% if request.GET.caregiver == caregiver.id|stringformat:"s" %}selected{% endif %}>
+            {{ caregiver.name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="btn btn-warning">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+
+  <div class="col-md-6 text-end">
+    <a href="{% url 'media_create' %}" class="btn btn-success">
+      <i class="bi bi-plus"></i> Enviar Arquivo de Mídia
+    </a>
+  </div>
+</div>
+
+<!-- Galeria de mídias -->
+<div class="row g-4">
+  {% for media in medias %}
+  <div class="col-md-4 col-sm-6">
+    <div class="card h-100 shadow-sm border-0 hover-card">
+      
+      <img src="{{ media.photo.url }}" 
+           class="card-img-top" 
+           alt="{{ media.child.name }}" 
+           style="height: 300px; object-fit: cover;">
+
+      <div class="card-body">
+        <h5 class="card-title fw-semibold text-center">{{ media.child.name }}</h5>
+        {% if media.caption %}
+          <p class="card-text text-muted">{{ media.caption }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card-footer bg-white text-center small">
+        👩‍🍼 {{ media.caregiver }}<br>
+        📅 {{ media.created_at|date:"d/m/Y H:i" }}
+        <div class="mt-2">
+          <a href="{% url 'media_detail' media.id %}" class="btn btn-sm btn-info"><i class="bi bi-eye"></i></a>
+          <a href="{% url 'media_update' media.id %}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+          <a href="{% url 'media_delete' media.id %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">Nenhuma mídia encontrada.</p>
+  {% endfor %}
+</div>
+
+{% include 'components/_pagination.html' %}
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .card {
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .card-text {
+    max-height: 80px;
+    overflow-y: auto;
+  }
+</style>
+{% endblock %}

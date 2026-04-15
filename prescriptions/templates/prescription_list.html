@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Abrigo Simone Emídio - Prescrições
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <form method="get" action="{% url 'prescription_list' %}">
+      <div class="input-group">
+        <input type="text" class="form-control" name="name" placeholder="Nome" value="{{ request.GET.name }}">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-clipboard2-pulse-fill"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <a href="{% url 'prescription_create' %}" class="btn btn-success float-end">
+      <i class="bi bi-plus"></i> Adicionar Prescrição
+    </a>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Criança</th>
+        <th>Medicamento</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for prescription in prescriptions %}
+      <tr>
+        <td>
+          <a href="{% url 'prescription_detail' prescription.id %}" class="text-primary fw-semibold">
+            {{ prescription.id }}
+          </a>
+        </td>
+        <td>{{ prescription.child }}</td>
+        <td>{{ prescription.medicine }}</td>
+        <td>
+          <a href="{% url 'prescription_detail' child.id %}" class="btn btn-info btn-sm">
+            <i class="bi bi-eye"></i>
+          </a>
+
+          <a href="{% url 'prescription_update' child.id %}" class="btn btn-warning btn-sm">
+            <i class="bi bi-pencil"></i>
+          </a>
+
+          <a href="{% url 'prescription_delete' child.id %}" class="btn btn-danger btn-sm btn-delete">
+            <i class="bi bi-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include 'components/_pagination.html' %}
+
+{% endblock %}

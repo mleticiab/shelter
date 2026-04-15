@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Abrigo Simone Emídio - Avisos
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <form method="get" action="{% url 'notification_list' %}">
+      <div class="input-group">
+        <input type="text" class="form-control" name="name" placeholder="Nome" value="{{ request.GET.name }}">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-people-fill"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <a href="{% url 'notification_create' %}" class="btn btn-success float-end">
+      <i class="bi bi-plus"></i> Enviar Aviso
+    </a>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Nome</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for notification in notifications %}
+      <tr>
+        <td>
+          <a href="{% url 'notification_detail' notification.id %}" class="text-primary fw-semibold">
+            {{ notification.id }}
+          </a>
+        </td>
+        <td>{{ notification.title }}</td>
+        <td>{{ notification.name }}</td>
+        <td>{{ notification.message }}</td>
+        <td>
+          <a href="{% url 'notification_detail' notification.id %}" class="btn btn-info btn-sm">
+            <i class="bi bi-eye"></i>
+          </a>
+
+          <a href="{% url 'notification_delete' notification.id %}" class="btn btn-danger btn-sm btn-delete">
+            <i class="bi bi-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include 'components/_pagination.html' %}
+
+{% endblock %}

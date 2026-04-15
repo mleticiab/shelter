@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Detalhes da Prescrição</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">{{ prescription.child }}</h3>
+        <p class="card-text">{{ prescription.medicine }}</p>
+        <p class="card-text">{{ prescription.dosage }}</p>
+        <p class="card-text">{{ prescription.frequency }}</p>
+        <p class="card-text">{{ prescription.start_date }}</p>
+        <p class="card-text">{{ prescription.end_date }}</p>
+        <p class="card-text">{{ prescription.observations }}</p>
+      </div>
+    </div>
+
+    <a href="{% url 'prescription_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Prescrições</a>
+  </div>
+{% endblock %}

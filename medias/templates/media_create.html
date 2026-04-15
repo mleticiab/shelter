@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h3 class="display-6">Enviar Arquivo de Mídia</h3>
+
+    <div class="card">
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" class="form">
+          {% csrf_token %}
+          {{ form.as_p }}
+
+          {% if form.instance.photo %}
+            <figure class="figure">
+              <img src="{{ form.instance.photo.url }}" class="figure-img img-fluid rounded" alt="Pré-visualização da imagem">
+              <figcaption class="figure-caption text-end">{{ form.instance.caption }}</figcaption>
+            </figure>
+          {% endif %}
+
+          <button type="submit" class="btn btn-warning">Salvar e Enviar Arquivo</button>
+        </form>
+      </div>
+    </div>
+
+    <a href="{% url 'media_list' %}" class="btn btn-secondary mt-3">Cancelar e Voltar para a Lista de Mídias</a>
+  </div>
+{% endblock %}

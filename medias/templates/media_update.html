@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Editar Mídia</h2>
+
+  <form method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+      {{ form.photo.label_tag }}
+      {{ form.photo }}
+      {% if form.photo.errors %}
+        <div class="text-danger">{{ form.photo.errors }}</div>
+      {% endif %}
+    </div>
+
+    {% if form.instance.photo %}
+      <figure class="figure d-block text-center">
+        <img src="{{ form.instance.photo.url }}" class="figure-img img-fluid rounded" alt="Imagem atual">
+        {% if form.instance.caption %}
+          <figcaption class="figure-caption text-center mt-2">{{ form.instance.caption }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+
+    <div class="mb-3">
+      {{ form.caption.label_tag }}
+      {{ form.caption }}
+      {% if form.caption.errors %}
+        <div class="text-danger">{{ form.caption.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-warning">Salvar Alterações</button>
+      <a href="{% url 'media_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
